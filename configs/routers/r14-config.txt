@@ -1,0 +1,26 @@
+! Router14 final configuration script
+! Extracted from final project report.
+
+enable
+configure terminal
+interface fastethernet0/0
+ ip address 105.14.192.54 255.255.255.252
+ no shutdown
+interface fastethernet0/1
+ ip address 105.14.192.57 255.255.255.252
+ no shutdown
+interface serial0/3/0
+ ip address 105.14.192.61 255.255.255.252
+ clock rate 64000
+ no shutdown
+interface serial0/3/1
+ ip address 105.14.192.65 255.255.255.252
+ clock rate 64000
+ no shutdown
+router ospf 1
+ network 105.14.192.52 0.0.0.3 area 2
+ network 105.14.192.56 0.0.0.3 area 2
+ network 105.14.192.60 0.0.0.3 area 2
+ network 105.14.192.64 0.0.0.3 area 2
+end
+write

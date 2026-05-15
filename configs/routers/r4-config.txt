@@ -1,0 +1,23 @@
+! Router4 final configuration script
+! Extracted from final project report.
+
+enable
+configure terminal
+interface serial0/3/0
+ ip address 105.14.192.10 255.255.255.252
+ clock rate 64000
+ no shutdown
+interface serial0/1/0
+ ip address 105.14.192.14 255.255.255.252
+ clock rate 64000
+ no shutdown
+interface serial0/3/1
+ ip address 105.14.192.17 255.255.255.252
+ clock rate 64000
+ no shutdown
+router ospf 1
+ network 105.14.192.8 0.0.0.3 area 1
+ network 105.14.192.12 0.0.0.3 area 1
+ network 105.14.192.16 0.0.0.3 area 1
+end
+write

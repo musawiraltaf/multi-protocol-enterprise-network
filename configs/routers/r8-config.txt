@@ -1,0 +1,19 @@
+! Router8 final configuration script
+! Extracted from final project report.
+
+enable
+configure terminal
+interface serial0/3/0
+ ip address 105.14.192.22 255.255.255.252
+ clock rate 64000
+ no shutdown
+interface serial0/3/1
+ ip address 105.14.192.25 255.255.255.252
+ clock rate 64000
+ no shutdown
+router eigrp 5
+ no auto-summary
+ network 105.14.192.20 0.0.0.3
+ network 105.14.192.24 0.0.0.3
+end
+write

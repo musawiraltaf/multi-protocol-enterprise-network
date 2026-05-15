@@ -1,0 +1,33 @@
+! Router3 final configuration script
+! Extracted from final project report.
+
+enable
+configure terminal
+interface fastethernet0/0
+ ip address 105.14.128.1 255.255.192.0
+ ip helper-address 105.8.0.10
+ no shutdown
+interface fastethernet0/1
+ ip address 105.12.0.1 255.255.0.0
+ ip helper-address 105.8.0.10
+ no shutdown
+interface serial0/3/0
+ ip address 105.14.192.2 255.255.255.252
+ clock rate 64000
+ no shutdown
+interface serial0/3/1
+ ip address 105.14.192.5 255.255.255.252
+ clock rate 64000
+ no shutdown
+interface serial0/1/0
+ ip address 105.14.192.13 255.255.255.252
+ clock rate 64000
+ no shutdown
+router ospf 1
+ network 105.14.128.0 0.0.63.255 area 1
+ network 105.12.0.0 0.0.255.255 area 1
+ network 105.14.192.0 0.0.0.3 area 1
+ network 105.14.192.4 0.0.0.3 area 1
+ network 105.14.192.12 0.0.0.3 area 1
+end
+write

@@ -1,0 +1,23 @@
+! Router21 final configuration script
+! Extracted from final project report.
+
+enable
+configure terminal
+interface serial0/3/0
+ ip address 105.14.192.66 255.255.255.252
+ clock rate 64000
+ no shutdown
+interface serial0/3/1
+ ip address 105.14.192.69 255.255.255.252
+ clock rate 64000
+ no shutdown
+router ospf 1
+ network 105.14.192.64 0.0.0.3 area 2
+ redistribute rip subnets
+router rip
+ version 2
+ no auto-summary
+ network 105.0.0.0
+ redistribute ospf 1 metric 2
+end
+write

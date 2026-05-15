@@ -1,0 +1,32 @@
+! Router10 final configuration script
+! Extracted from final project report.
+
+enable
+configure terminal
+interface fastethernet0/0
+ ip address 105.2.0.1 255.254.0.0
+ ip helper-address 105.8.0.10
+ ip access-group BLOCK_D_WEB in
+ no shutdown
+interface serial0/3/0
+ ip address 105.14.192.34 255.255.255.252
+ clock rate 64000
+ no shutdown
+interface serial0/3/1
+ ip address 105.14.192.37 255.255.255.252
+ clock rate 64000
+ no shutdown
+router eigrp 5
+ no auto-summary
+ network 105.14.192.32 0.0.0.3
+ network 105.14.192.36 0.0.0.3
+ network 105.2.0.0 0.1.255.255
+ip access-list extended BLOCK_D_WEB
+ deny tcp 105.2.0.0 0.1.255.255 host 105.10.0.10 eq 80
+ deny tcp 105.2.0.0 0.1.255.255 host 105.10.0.10 eq 443
+ permit ip any any
+
+interface fastethernet0/0
+ ip access-group BLOCK_D_WEB in
+end
+write

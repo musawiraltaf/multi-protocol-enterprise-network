@@ -1,0 +1,29 @@
+! Router12 final configuration script
+! Extracted from final project report.
+
+enable
+configure terminal
+interface fastethernet0/0
+ ip address 105.13.0.1 255.255.0.0
+ ip helper-address 105.8.0.10
+ no shutdown
+interface serial0/3/0
+ ip address 105.14.192.30 255.255.255.252
+ clock rate 64000
+ no shutdown
+interface serial0/3/1
+ ip address 105.14.192.41 255.255.255.252
+ clock rate 64000
+ no shutdown
+interface serial0/1/0
+ ip address 105.14.192.45 255.255.255.252
+ clock rate 64000
+ no shutdown
+router eigrp 5
+ no auto-summary
+ network 105.14.192.28 0.0.0.3
+ network 105.14.192.40 0.0.0.3
+ network 105.14.192.44 0.0.0.3
+ network 105.13.0.0 0.0.255.255
+end
+write

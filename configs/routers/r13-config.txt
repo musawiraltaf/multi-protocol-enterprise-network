@@ -1,0 +1,26 @@
+! Router13 final configuration script
+! Extracted from final project report.
+
+enable
+configure terminal
+interface serial0/3/0
+ ip address 105.14.192.46 255.255.255.252
+ clock rate 64000
+ no shutdown
+interface serial0/3/1
+ ip address 105.14.192.50 255.255.255.252
+ clock rate 64000
+ no shutdown
+interface fastethernet0/0
+ ip address 105.14.192.53 255.255.255.252
+ no shutdown
+router eigrp 5
+ no auto-summary
+ network 105.14.192.44 0.0.0.3
+ network 105.14.192.48 0.0.0.3
+ redistribute ospf 1 metric 10000 100 255 1 1500
+router ospf 1
+ network 105.14.192.52 0.0.0.3 area 2
+ redistribute eigrp 5 subnets
+end
+write

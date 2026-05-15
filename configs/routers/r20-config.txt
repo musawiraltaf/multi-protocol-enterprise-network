@@ -1,0 +1,38 @@
+! Router20 final configuration script
+! Extracted from final project report.
+
+enable
+configure terminal
+interface fastethernet0/0
+ ip address 94.240.0.1 255.255.0.0
+ ip helper-address 105.8.0.10
+ ip nat inside
+ no shutdown
+interface serial0/3/0
+ ip address 105.14.192.82 255.255.255.252
+ ip nat outside
+ clock rate 64000
+ no shutdown
+interface serial0/3/1
+ ip address 105.14.192.86 255.255.255.252
+ ip nat outside
+ clock rate 64000
+ no shutdown
+interface serial0/1/0
+ ip address 105.14.192.89 255.255.255.252
+ ip nat outside
+ clock rate 64000
+ no shutdown
+interface loopback0
+ ip address 105.87.240.225 255.255.255.255
+ no shutdown
+access-list 10 permit 94.240.0.0 0.0.255.255
+ip nat pool PUBLICPOOL 105.87.240.225 105.87.240.225 netmask 255.255.255.255
+ip nat inside source list 10 pool PUBLICPOOL overload
+router rip
+ version 2
+ no auto-summary
+ network 105.0.0.0
+ network 94.0.0.0
+end
+write
